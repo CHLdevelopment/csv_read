@@ -1,0 +1,6 @@
+parameter_name,section,description,expected_value
+trypsin_volume,2. 액체 처리 관련 파라미터,트립신 처리 부피 (ml),1
+attachment_rate,6. 실험 결과 기반 피드백 파라미터,부착률 (%),90
+centrifuge_rpm,3. 원심분리 관련 파라미터,원심분리 속도 (rpm),1200
+observed_morphology,6. 실험 결과 기반 피드백 파라미터,"세포 형태 (spindle, round 등)",spindle
+target_viability,1. 배양 상태 기반 파라미터,"생존률 기준 (%), 예: >95%",>95%

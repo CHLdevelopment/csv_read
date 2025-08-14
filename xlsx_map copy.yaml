@@ -1,0 +1,24 @@
+xlsx_sheet_name: "cell_history"
+
+cell_information: 
+  parameter_name:
+    cell_line: "A5"
+    cell_origin: "A6"
+    cellular_morphology: "A7"
+    cell_type: "A8"
+    passage_number: "A9"
+    final_passage_date: "A10"
+    cell_shape: "A11"
+    physiological_characteristics: "A12"
+    application: "A13"
+
+  value:
+    cell_line: "C5"
+    cell_origin: "C6"
+    cellular_morphology: "C7"
+    cell_type: "C8"
+    passage_number: "C9"
+    final_passage_date: "C10"
+    cell_shape: "C11"
+    physiological_characteristics: "C12"
+    application: "C13"

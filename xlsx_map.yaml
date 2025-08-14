@@ -1,0 +1,60 @@
+xlsx_sheet_name: "cell_history"
+
+
+cell_information: 
+  parameter:
+    cell_line: "C5"
+    cell_origin: "C6"
+    cellular_morphology: "C7"
+    cell_type: "C8"
+    passage_number: "C9"
+    final_passage_date: "C10"
+    cell_shape: "C11"
+    physiological_characteristics: "C12"
+    application: "C13"
+
+culture_conditions:
+  parameter:
+    culture_medium: "C17"
+    medium_volume: "C18"
+    FBS_concentration: "C19"
+    antibiotic_concentration: "C20"
+    culture_temperature: "C21"
+    CO₂_concentration: "C22"
+    incubator_humidity: "C23"
+    culture_vessel: "C24"
+
+passaging_conditions:
+  parameter:
+    confluency: "C28"
+
+liquid_handling_parameters:
+  parameter:
+    pbs_volume: "C32"
+    pbs_washing_count: "C33"
+    trypsin_volume: "C34"
+    medium_trypsin_ratio : "C35"
+    trypsin_duration : "C36"
+    neutralizing_medium_volum: "C37"
+    media_volume: "C38"
+
+centrifugation_parameters:
+  parameter:
+    centrifuge_rpm: "C42"
+    centrifuge_time: "C43"
+
+reproducibility_dispensing_parameters:
+  parameter:
+    split_ratio: "C47"
+    pumping_count: "C48"
+    dispensing_volume: "C49"
+
+post-culture_evaluation_parameters:
+  parameter:
+    attachment_time: "C54"
+    attachment_rate: "C55"
+    observed_confluency: "C56"
+    observed_morphology: "C57"
+    observed_pH: "C58"
+    contamination_detected: "C59"
+    observed_viability: "C60"

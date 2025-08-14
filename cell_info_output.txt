@@ -1,0 +1,9 @@
+cell_line = L929
+cell_origin = mouse - male, 100 days old; Musmusculus
+cellular_morphology = Fibroblast
+cell_type = Adhesive
+passage_number = P26
+final_passage_date = 25.07.21
+cell_shape = spindle-shaped
+physiological_characteristics = Very fast
+application = Cytotoxicity testing

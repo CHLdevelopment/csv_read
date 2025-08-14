@@ -1,0 +1,27 @@
+section,parameter_name,description
+1. 배양 상태 기반 파라미터 (기준값/입계값),throughput_confluency,처리 시점 기준 세포 밀도 (%) ex: 80-90
+1. 배양 상태 기반 파라미터 (기준값/입계값),target_viability,"생존률 기준 (%), 예: >95%"
+1. 배양 상태 기반 파라미터 (기준값/입계값),passage_interval_days,"이전 계대배양과의 간격 (일, ex: 2~3일 주기)"
+1. 배양 상태 기반 파라미터 (기준값/입계값),confluency_decay_range,거리 채취 범위 (예: ±5%)
+2. 액체 처리 관련 파라미터,pbs_volume,PBS 세척 부피 (ml)
+2. 액체 처리 관련 파라미터,pbs_washing_count,PBS 세척 횟수 (회: 1~2회)
+2. 액체 처리 관련 파라미터,trypsin_volume,트립신 처리 부피 (ml)
+2. 액체 처리 관련 파라미터,trypsin_duration,트립신 처리 시간 (min)
+2. 액체 처리 관련 파라미터,neutralizing_medium_volume,중화배지 부피 (ml)
+2. 액체 처리 관련 파라미터,media_volume,배지 부피 (ml)
+3. 원심분리 관련 파라미터,centrifuge_rpm,원심분리 속도 (rpm)
+3. 원심분리 관련 파라미터,centrifuge_time,원심분리 시간 (min)
+3. 원심분리 관련 파라미터,centrifuge_temp,원심분리 온도 (통상 20~25°C)
+4. 재현성 및 분주 관련 파라미터,split_ratio,"계대배양 비율 (ex: 1:2, 1:4 등)"
+4. 재현성 및 분주 관련 파라미터,pumping_count,피펫팅 횟수. AI pipette mix 횟수
+4. 재현성 및 분주 관련 파라미터,dispensing_volume,분주량 (ml)
+5. 배양 조건 파라미터 (환경),incubation_temperature,배양기 온도 예: 37°C
+5. 배양 조건 파라미터 (환경),co2_concentration,CO₂ 농도 예: 5%
+5. 배양 조건 파라미터 (환경),humidity_level,습도 수준 예: >95%
+5. 배양 조건 파라미터 (환경),culture_vessel_type,"T25, T75, 6-well 등"
+6. 실험 결과 기반 피드백 파라미터,attachment_rate,부착률 (%)
+6. 실험 결과 기반 피드백 파라미터,observed_confluency,실측 세포 밀도 (%)
+6. 실험 결과 기반 피드백 파라미터,observed_morphology,"세포 형태 (spindle, round 등)"
+6. 실험 결과 기반 피드백 파라미터,observed_pH,배지 색 변화 or 센서 측정값
+6. 실험 결과 기반 피드백 파라미터,contamination_detected,오염 여부 (boolean)
+6. 실험 결과 기반 피드백 파라미터,observed_viability,생존률 (%)
