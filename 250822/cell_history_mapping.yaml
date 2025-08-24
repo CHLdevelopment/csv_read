@@ -1,0 +1,135 @@
+excel_file: "cell_data.xlsx"
+
+targets:
+  cell_history_event:
+    sheet: "cell_history"   # 이벤트 기록 시트명
+
+    # 상단 메타(셀 좌표 고정)
+    meta_cells:
+      experiment_date: "B1"
+      cell_line: "B2"
+
+    # 표 전역 스캔: parameter_name(A열) → value(C열)
+    table_lookup:
+      param_col: "A"
+      value_col: "C"
+      search_rows: {
+        start: 1,
+        end: 999
+      }
+
+      # 엑셀 parameter_name 텍스트 → 최종 JSON 키(점 표기)
+      param_map:
+        # 1. 세포 정보
+        "Passage number": cell_info.passage_number
+        "Final passage date": cell_info.final_passage_date
+
+        # 2. 실측 세포밀도
+        "observed_confluency": observed.confluency_pct
+
+        # 3. 액체 처리 관련 파라미터
+        "pbs_volume": liquid_handling.pbs_volume
+        "pbs_washing_count": liquid_handling.pbs_washing_count
+        "trypsin_volume": liquid_handling.trypsin_volume
+        "medium_trypsin_ratio (trypsin : PBS)": liquid_handling.medium_trypsin_ratio
+        "trypsin_duration": liquid_handling.trypsin_duration_min
+        "neutralizing_medium_volume": liquid_handling.neutralizing_medium_volume
+        "neutralizing_medium_volum": liquid_handling.neutralizing_medium_volume   # 철자 변형 대비
+        "media_volume": liquid_handling.media_volume
+
+        # 4. 원심분리 관련 파라미터
+        "centrifuge_rpm": centrifuge.rpm
+        "centrifuge_time": centrifuge.time_sec
+
+        # 5. 재현성 및 분주 관련 파라미터
+        "split_ratio": dispensing.split_ratio
+        "pumping_count": dispensing.pumping_count
+        "dispensing_volume": dispensing.dispensing_volume
+        "resuspension_medium_volume": dispensing.resuspension_medium_volume
+
+        # 6. 실험 결과 기반 파라미터(피드백)
+        "cell_detachment rate": feedback.cell_detachment_rate_pct
+
+    # 각 키의 단위(없으면 null). param_map 우측 키(점 표기)와 정확히 일치해야 함
+    param_units:
+      observed.confluency_pct: "%"
+      
+      liquid_handling.pbs_volume: "ml"
+      liquid_handling.pbs_washing_count: "count"
+      liquid_handling.trypsin_volume: "ml"
+      liquid_handling.medium_trypsin_ratio: null
+      liquid_handling.trypsin_duration_min: "min"
+      liquid_handling.neutralizing_medium_volume: "ml"
+      liquid_handling.media_volume: "ml"
+
+      centrifuge.rpm: "rpm"
+      centrifuge.time_sec: "sec"
+      dispensing.split_ratio: null
+      dispensing.pumping_count: "count"
+      dispensing.dispensing_volume: "ml"
+      dispensing.resuspension_medium_volume: "ml"
+
+      feedback.cell_detachment_rate_pct: "%"
+
+    # (선택) 문자열 전처리 규칙
+    postprocess:
+      strip_units:
+        - {
+            key: observed.confluency_pct,        
+            patterns: ["%", " "]
+          }
+        - {
+            key: liquid_handling.pbs_volume,          
+            patterns: ["ml", " "] 
+          }
+        - { 
+            key: liquid_handling.pbs_washing_count,   
+            patterns: ["count", " "] 
+          }
+        - { 
+            key: liquid_handling.trypsin_volume,      
+            patterns: ["ml", " "] 
+          }
+        - { 
+            key: liquid_handling.trypsin_duration_min,
+            patterns: ["min", " "]
+          }
+        - { 
+            key: liquid_handling.neutralizing_medium_volume,
+            patterns: ["ml", " "]
+          }
+        - { 
+            key: liquid_handling.media_volume,        
+            patterns: ["ml", " "]
+          }
+        - { 
+            key: centrifuge.rpm,                      
+            patterns: ["rpm", " "]
+          }
+        - { 
+            key: centrifuge.time_sec,                 
+            patterns: ["sec", " "] 
+          }
+        - { 
+            key: dispensing.pumping_count,            
+            patterns: ["count", " "] 
+          }
+        - { 
+            key: dispensing.dispensing_volume,        
+            patterns: ["ml", " "] 
+          }
+        - { 
+            key: dispensing.resuspension_medium_volume, 
+            patterns: ["ml", " "] 
+          }
+        - { 
+            key: feedback.cell_detachment_rate_pct,
+            patterns: ["%", " "] 
+          }
+
+      # "1:1 (1ml trypsin: 1ml PBS)" → "1:1" 로 정규화
+      normalize_ratio:
+        - { 
+            key: liquid_handling.medium_trypsin_ratio, 
+            keep_pattern: "^[0-9]+\\s*:\\s*[0-9]+" 
+          }

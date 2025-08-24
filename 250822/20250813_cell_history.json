@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "experiment_date": "25.08.13",
+    "cell_line": "L929"
+  },
+  "observed": {
+    "confluency_pct": {
+      "value": 80,
+      "unit": "%"
+    }
+  },
+  "liquid_handling": {
+    "pbs_volume": {
+      "value": 10,
+      "unit": "ml"
+    },
+    "pbs_washing_count": {
+      "value": 2,
+      "unit": "count"
+    },
+    "trypsin_volume": {
+      "value": 4,
+      "unit": "ml"
+    },
+    "medium_trypsin_ratio": "1:1",
+    "trypsin_duration_min": {
+      "value": 10,
+      "unit": "min"
+    },
+    "neutralizing_medium_volume": {
+      "value": 3,
+      "unit": "ml"
+    },
+    "media_volume": {
+      "value": 10,
+      "unit": "ml"
+    }
+  },
+  "centrifuge": {
+    "rpm": {
+      "value": 1000,
+      "unit": "rpm"
+    },
+    "time_sec": {
+      "value": 60,
+      "unit": "sec"
+    }
+  },
+  "dispensing": {
+    "split_ratio": "1:4",
+    "dispensing_volume": {
+      "value": 2.5,
+      "unit": "ml"
+    },
+    "resuspension_medium_volume": {
+      "value": 10,
+      "unit": "ml"
+    }
+  },
+  "feedback": {
+    "cell_detachment_rate_pct": {
+      "value": 80,
+      "unit": "%"
+    }
+  }
+}

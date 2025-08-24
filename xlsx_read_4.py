@@ -3,7 +3,7 @@ import yaml
 from datetime import datetime
 
 
-XLSX_FILE = "cell_info.xlsx"
+XLSX_FILE = "20250817_cell_info2.xlsx"
 MAP_FILE  = "xlsx_map.yaml"
 
 

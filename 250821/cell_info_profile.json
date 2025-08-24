@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "created_date": "25.07.21",
+    "cell_line": "L929"
+  },
+  "cell_characteristics": {
+    "cell_origin": "mouse - male, 100 days old; Mus musculus",
+    "cellular_morphology": "Fibroblast",
+    "cell_type": "Adhesive",
+    "cell_shape": "spindle-shaped",
+    "physiological_characteristics": "Very fast",
+    "application": "Cytotoxicity testing"
+  },
+  "culture_conditions": {
+    "culture_medium": "RPMI 1640",
+    "medium_volume": {
+      "value": 20,
+      "unit": "ml"
+    },
+    "FBS_concentration": {
+      "value": 10,
+      "unit": "%"
+    },
+    "antibiotic_concentration": {
+      "value": 1,
+      "unit": "%"
+    },
+    "culture_temperature": {
+      "value": "37℃",
+      "unit": "°C"
+    },
+    "CO2_concentration": {
+      "value": 5,
+      "unit": "%"
+    },
+    "incubator_humidity": {
+      "value": 95,
+      "unit": "%"
+    },
+    "culture_vessel": "T75"
+  },
+  "subculture_thresholds": {
+    "subculture_threshold_confluency": {
+      "value": 85,
+      "unit": "%"
+    }
+  },
+  "liquid_handling_limits": {
+    "pbs_volume": {
+      "min": 10,
+      "max": 30,
+      "unit": "ml"
+    },
+    "pbs_washing_count": {
+      "min": 1,
+      "max": 2,
+      "unit": "count"
+    },
+    "trypsin_volume_diluted": {
+      "min": 4,
+      "max": 10,
+      "unit": "ml"
+    },
+    "trypsin_PBS_ratio": "1:1",
+    "trypsin_volume_undiluted": {
+      "min": 2,
+      "max": 5,
+      "unit": "ml"
+    },
+    "trypsin_duration": {
+      "min": 5,
+      "max": 10,
+      "unit": "min"
+    },
+    "neutralizing_medium_volume": {
+      "min": 3,
+      "max": 10,
+      "unit": "ml"
+    },
+    "media_volume": {
+      "value": 10,
+      "unit": "ml"
+    }
+  }
+}

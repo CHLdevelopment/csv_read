@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "experiment_date": "25.08.13",
+    "cell_line": "L929"
+  },
+  "values": {
+    "observed_confluency": {
+      "value": "80%",
+      "unit": "%"
+    },
+    "pbs_volume": {
+      "value": "10ml",
+      "unit": "ml"
+    },
+    "pbs_washing_count": {
+      "value": "2count",
+      "unit": "count"
+    },
+    "trypsin_volume": {
+      "value": "4ml",
+      "unit": "ml"
+    },
+    "medium_trypsin_ratio": {
+      "value": "1:1 (1ml trypsin: 1ml PBS)",
+      "unit": null
+    },
+    "trypsin_duration_min": {
+      "value": "10 min",
+      "unit": "min"
+    },
+    "neutralizing_medium_volume": {
+      "value": "3ml",
+      "unit": "ml"
+    },
+    "media_volume": {
+      "value": "10ml",
+      "unit": "ml"
+    },
+    "centrifuge_rpm": {
+      "value": "1000rpm",
+      "unit": "rpm"
+    },
+    "centrifuge_time_sec": {
+      "value": "60sec",
+      "unit": "sec"
+    },
+    "split_ratio": {
+      "value": "1:4",
+      "unit": null
+    },
+    "dispensing_volume": {
+      "value": "2.5ml",
+      "unit": "ml"
+    },
+    "resuspension_medium_volume": {
+      "value": "10ml",
+      "unit": "ml"
+    },
+    "cell_detachment_rate": {
+      "value": "80%",
+      "unit": "%"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+excel_file: "cell_data.xlsx"
+targets:
+  cell_history_event:
+    sheet: "cell_history"
+    meta_cells:
+      experiment_date: "B1"
+      cell_line: "B2"
+
+    table_lookup:
+      param_col: "A"
+      value_col: "C"
+      search_rows: {start: 1, end: 999}
+      param_map:
+        "observed_confluency": observed_confluency
+        "pbs_volume": pbs_volume
+        "pbs_washing_count": pbs_washing_count
+        "trypsin_volume": trypsin_volume
+        "medium_trypsin_ratio (trypsin : PBS)": medium_trypsin_ratio
+        "trypsin_duration": trypsin_duration_min
+        "neutralizing_medium_volume": neutralizing_medium_volume   # 엑셀 오탈자 그대로 → 우측 키는 정정
+        "media_volume": media_volume
+        "centrifuge_rpm": centrifuge_rpm
+        "centrifuge_time": centrifuge_time_sec
+        "split_ratio": split_ratio
+        "pumping_count": pumping_count
+        "dispensing_volume": dispensing_volume
+        "resuspension_medium_volume": resuspension_medium_volume
+        "cell_detachment rate": cell_detachment_rate
+
+    # ⬇⬇ 단위 매핑 (키 이름은 param_map 우측과 100% 일치해야 함)
+    param_units:
+      observed_confluency: "%"
+      pbs_volume: "ml"
+      pbs_washing_count: "count"
+      trypsin_volume: "ml"
+      medium_trypsin_ratio: null
+      trypsin_duration_min: "min"
+      neutralizing_medium_volume: "ml"
+      media_volume: "ml"
+      centrifuge_rpm: "rpm"
+      centrifuge_time_sec: "sec"
+      split_ratio: null
+      pumping_count: "count"
+      dispensing_volume: "ml"
+      resuspension_medium_volume: "ml"
+      cell_detachment_rate: "%"

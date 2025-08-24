@@ -1,0 +1,53 @@
+# CELL EXPERIMENT INFO
+Experiment date = 25.08.06
+Cell line = L929
+
+## CELL_CHARACTERISTICS
+cell_origin = mouse - male, 100 days old; Mus musculus
+cellular_morphology = Fibroblast
+cell_type = Adhesive
+passage_number = P26
+final_passage_date = 2025.07.21.
+cell_shape = spindle-shaped
+physiological_characteristics = Very fast
+application = Cytotoxicity testing
+
+## CULTURE_CONDITIONS
+culture_medium = RPMI 1640
+medium_volume = 20ml
+FBS_concentration = 10 % (2 ml)
+antibiotic_concentration = 1 % (0.2 ml)
+culture_temperature = 37 ℃
+CO₂_concentration = 0.05
+incubator_humidity = >=95%
+culture_vessel = T75
+
+## PASSAGING_CONDITIONS
+confluency = >=85%
+
+## LIQUID_HANDLING_PARAMETERS
+pbs_volume = 10ml
+pbs_washing_count = 2
+trypsin_volume = 4ml
+medium_trypsin_ratio = 1:1 (2ml trypsin: 2ml PBS)
+trypsin_duration = 5 min
+neutralizing_medium_volum = 4ml
+media_volume = 20ml
+
+## CENTRIFUGATION_PARAMETERS
+centrifuge_rpm = 1000
+centrifuge_time = 60
+
+## REPRODUCIBILITY_DISPENSING_PARAMETERS
+split_ratio = 1:4
+pumping_count = 10
+dispensing_volume = 1ml
+
+## POST-CULTURE_EVALUATION_PARAMETERS
+attachment_time = Checked under microscope at 4 hr (no floating cells observed during inspection)
+attachment_rate = ≥ 90%
+observed_confluency = Depending on the circumstances
+observed_morphology = Round form turned into spindle shape after 1 day
+observed_pH = Medium color: yellow (acidification), purple (alkalinization)
+contamination_detected = Turbidity increased, no foam formation observed.
+observed_viability = ≥ 90%, low cell death (floating)

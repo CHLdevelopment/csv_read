@@ -1,0 +1,19 @@
+meta:
+  experiment_date: 25.08.13
+  cell_line: L929
+values:
+  passage_number: P7
+  final_passage_date: 2025.08.13.
+  observed_confluency: 80%
+  pbs_volume: '10'
+  pbs_washing_count: 2count
+  trypsin_volume: '4'
+  trypsin_duration_min: '10'
+  neutralizing_medium_volume: '3'
+  media_volume: '10'
+  centrifuge_rpm: '1000'
+  centrifuge_time_sec: '60'
+  split_ratio: '1:4'
+  dispensing_volume: '2.5'
+  resuspension_medium_volume: '10'
+  cell_detachment_rate_pct: 작성부탁드립니다.

@@ -1,0 +1,148 @@
+excel_file: "cell_data.xlsx"
+
+targets:
+  cell_info_profile:
+    sheet: "cell_info"
+
+    # 상단 메타(셀 좌표 고정)
+    meta_cells:
+      created_date: "B1"   # 작성 일자
+      cell_line: "B2"      # 세포 이름
+
+    # 표 전역에서 parameter_name(A열) → value(C열) 읽기
+    table_lookup:
+      param_col: "A"
+      value_col: "C"
+      search_rows: {
+        start: 1,
+        end: 999
+      }
+
+      # 엑셀의 parameter_name → 최종 키 이름
+      param_map:
+        # 1. 세포 정보
+        "cell_origin": cell_characteristics.cell_origin
+        "cellular_morphology": cell_characteristics.cellular_morphology
+        "cell_type": cell_characteristics.cell_type
+        "cell_shape": cell_characteristics.cell_shape
+        "physiological_characteristics": cell_characteristics.physiological_characteristics
+        "application": cell_characteristics.application
+
+        # 2. 배양 조건
+        "culture_medium": culture_conditions.culture_medium
+        "medium_volume": culture_conditions.medium_volume
+        "FBS_concentration": culture_conditions.FBS_concentration
+        "antibiotic_concentration": culture_conditions.antibiotic_concentration
+        "culture_temperature": culture_conditions.culture_temperature
+        "CO₂_concentration": culture_conditions.CO2_concentration
+        "Incubator_humidity": culture_conditions.incubator_humidity
+        "culture_vessel":     culture_conditions.culture_vessel
+
+        # 3. 계대 기준 세포밀도
+        "subculture_threshold_confluency": subculture_thresholds.subculture_threshold_confluency
+
+        # 4. 액체 처리 관련 파라미터 범위
+        "pbs_volume":                   liquid_handling_limits.pbs_volume
+        "pbs_washing_count":            liquid_handling_limits.pbs_washing_count
+        "trypsin_volume_diluted":       liquid_handling_limits.trypsin_volume_diluted
+        "trypsin_PBS_ratio":            liquid_handling_limits.trypsin_PBS_ratio
+        "trypsin_volume_undiluted":     liquid_handling_limits.trypsin_volume_undiluted
+        "trypsin_duration":             liquid_handling_limits.trypsin_duration
+        "neutralizing_medium_volum":    liquid_handling_limits.neutralizing_medium_volume   # 엑셀 오탈자 → 정규 키로
+        "neutralizing_medium_volume":   liquid_handling_limits.neutralizing_medium_volume
+        "media_volume":                 liquid_handling_limits.media_volume
+
+        # 5. 재현성/분주 관련 파라미터 범위
+        "pumping_count": reproducibility_parameters.pumping_count
+
+    # 단위 사전(필요 시 변환 코드에서 붙이기)
+    param_units:
+      culture_conditions.medium_volume: "ml"
+      culture_conditions.FBS_concentration: "%"
+      culture_conditions.antibiotic_concentration: "%"
+      culture_conditions.culture_temperature: "°C"
+      culture_conditions.CO2_concentration: "%"
+      culture_conditions.incubator_humidity: "%"
+      subculture_thresholds.subculture_threshold_confluency: "%"
+
+      liquid_handling_limits.pbs_volume: "ml"
+      liquid_handling_limits.pbs_washing_count: "count"
+      liquid_handling_limits.trypsin_volume_diluted: "ml"
+      liquid_handling_limits.trypsin_PBS_ratio: null
+      liquid_handling_limits.trypsin_volume_undiluted: "ml"
+      liquid_handling_limits.trypsin_duration: "min"
+      liquid_handling_limits.neutralizing_medium_volume: "ml"
+      liquid_handling_limits.media_volume: "ml"
+
+      reproducibility_parameters.pumping_count: "count"
+
+    # (선택) 문자열에서 단위 제거 등 후처리 규칙
+    postprocess:
+      strip_units:
+        - {
+            key: culture_conditions.medium_volume,
+            patterns: ["ml", " "]
+          }
+        - {
+            key: culture_conditions.FBS_concentration,
+            patterns: ["%", " ", "(2ml)", "(0.2ml)"]
+          }
+        - {
+            key: culture_conditions.antibiotic_concentration,
+            patterns: ["%", " ", "(2ml)", "(0.2ml)"]
+          }
+        - {
+            key: culture_conditions.culture_temperature,
+            patterns: ["°C", " "]
+          }
+        - {
+            key: culture_conditions.CO2_concentration,
+            patterns: ["%", " "]
+          }
+        - {
+            key: culture_conditions.incubator_humidity,
+            patterns: ["%", ">=", " "]
+          }
+        - {
+            key: subculture_thresholds.subculture_threshold_confluency,
+            patterns: ["%", ">=", " "]
+          }
+        - {
+            key: liquid_handling_limits.pbs_volume,
+            patterns: ["ml", " "] 
+          }
+        - {
+            key: liquid_handling_limits.pbs_washing_count,
+            patterns: ["count", " "] 
+          }
+        - { 
+            key: liquid_handling_limits.trypsin_volume_diluted,
+            patterns: ["ml", " "]
+          }
+        - {
+            key: liquid_handling_limits.trypsin_volume_undiluted,
+            patterns: ["ml", " "] 
+          }
+        - {
+            key: liquid_handling_limits.trypsin_duration,
+            patterns: ["min", " "] 
+          }
+        - { 
+            key: liquid_handling_limits.neutralizing_medium_volume,
+            patterns: ["ml", " "]
+          }
+        - {
+            key: liquid_handling_limits.media_volume,
+            patterns: ["ml", " "] 
+          }
+        - {
+            key: reproducibility_parameters.pumping_count,
+            patterns: ["count", " "]
+          }
+
+      # "1:1 (1ml trypsin: 1ml PBS)" → "1:1"
+      normalize_ratio:
+        - {
+            key: liquid_handling_limits.trypsin_PBS_ratio,
+            keep_pattern: "^[0-9]+\\s*:\\s*[0-9]+"
+          }
